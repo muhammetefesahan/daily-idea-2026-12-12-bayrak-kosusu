@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayrak Koşusu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🏃 Bayrak Koşusu</h1>
+    <p>Takımımdaki her koşucunun bildiğim bir yarış süresinden, her etapta ne kadar koşacağını tahmin edeyim. Kimin hangi etabı koşarsa takımın en hızlı biteceğini bulayım, yarışın saat saat akışını göreyim.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart" id="etapKart">
+        <div class="baslik">
+          <h2>Etaplar</h2>
+          <select id="hazir" aria-label="Hazır etaplar"></select>
+        </div>
+        <div id="etaplar"></div>
+        <div class="satir-alt">
+          <button class="ikinci" id="etapEkle">+ Etap ekle</button>
+          <span id="toplamKm"></span>
+        </div>
+        <div class="ikili">
+          <label>Başlangıç saati <input id="baslangic" inputmode="numeric" autocomplete="off" placeholder="08:00"></label>
+          <label>Bayrak değişimi (sn) <input id="devir" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+        </div>
+      </div>
+
+      <div class="kart" id="kosucuKart">
+        <div class="baslik">
+          <h2>Koşucular</h2>
+          <button class="ikinci" id="kosucuEkle">+ Koşucu ekle</button>
+        </div>
+        <div id="kosucular"></div>
+        <p class="not">Her koşucu için bildiğim bir yarışın mesafesini ve süresini yazıyorum ("42:30" ya da "1:35:10"). İkinci bir yarışı da varsa onu da yazıyorum; o zaman o koşucunun uzun mesafede ne kadar yavaşladığını kendi iki yarışından hesaplıyorum. Yoksa herkese aynı katsayıyı (1,06) kullanıyorum.</p>
+        <p class="not">Bu bilgiler sadece bu tarayıcıda saklanıyor. <button class="bag" id="sifirla">Örneğe dön</button></p>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+
+      <div class="kart" id="akisKart">
+        <h2>Yarışın akışı</h2>
+        <div class="tablo-kap"><table class="tablo" id="akis"></table></div>
+        <p class="not uyari" id="atamaUyari" hidden></p>
+        <svg id="serit" viewBox="0 0 640 96" role="img" aria-label="Etapların zaman şeridi"></svg>
+      </div>
+
+      <div class="kart" id="hedefKart">
+        <h2>Hedefim</h2>
+        <div class="ikili">
+          <label>Hedef süre <input id="hedef" inputmode="numeric" autocomplete="off" placeholder="2:45:00"></label>
+          <div class="sonuc" id="hedefSonuc"></div>
+        </div>
+      </div>
+
+      <p class="not dipnot">Tahminler tahmindir. Riegel formülü yarışa hazır, o mesafeye antrenmanlı koşucularda iyi çalışır; yokuş, rüzgâr, sıcaklık ve o günkü form hesapta yok. Çok kısa bir yarıştan çok uzun bir etabı tahmin etmek en çok şaşan durumdur.</p>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>
